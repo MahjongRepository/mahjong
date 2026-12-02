@@ -65,7 +65,7 @@ lint = [
 ]
 typing = [
     "tomli>=2.5.0",
-    "ty>=0.0.42",
+    "ty>=1.0.0,<2.0",
 ]
 test = [
     "tomli>=2.5.0; python_version < '3.11'",
@@ -142,7 +142,7 @@ include = ["mahjong", "scripts"]
 include = ["mahjong/hand_calculating/yaku_list/**"] # for `is_condition_met()`
 
 [tool.ty.overrides.rules]
-invalid-method-override = "ignore"
+incompatible-method-override = "ignore"
 
 [tool.pytest]
 python_files = ["tests_*.py"]
