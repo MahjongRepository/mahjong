@@ -65,7 +65,7 @@ lint = [
 ]
 typing = [
     "tomli>=2.5.0",
-    "ty>=1.0.0,<2.0",
+    "ty>=1.4.0,<2.0",
 ]
 test = [
     "tomli>=2.5.0; python_version < '3.11'",
