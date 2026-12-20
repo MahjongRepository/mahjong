@@ -1,25 +1,83 @@
-fail_fast: true
-files: '\.pyi?$|^(pyproject\.toml|uv\.lock|\.pre-commit-config\.yaml)$'
-
 repos:
+  # - repo: builtin
+  #   hooks:
+  #     - id: trailing-whitespace
+  #       args: [--markdown-linebreak-ext=md]
+  #     - id: end-of-file-fixer
+  #     - id: mixed-line-ending
+  #       args: [--fix=lf]
+  #     - id: check-merge-conflict
+  #     - id: check-toml
+  #     - id: check-yaml
+  #     - id: check-case-conflict
+
   - repo: local
     hooks:
-      - id: ruff-check
-        name: Ruff lint
-        entry: uv run --no-sync ruff check --fix --exit-non-zero-on-fix --force-exclude
+      - id: uv-lock
+        name: uv lock --check
+        entry: uv lock --check
         language: system
+        files: '^(pyproject\.toml|uv\.lock)$'
         pass_filenames: false
-        require_serial: true
 
       - id: ruff-format
         name: Ruff format
-        entry: uv run --no-sync ruff format --exit-non-zero-on-format --force-exclude
+        entry: uv run --no-sync ruff format --check .
         language: system
+        files: &python_files '\.pyi?$|^(pyproject\.toml|uv\.lock)$'
         pass_filenames: false
-        require_serial: true
+
+      - id: ruff-check
+        name: Ruff lint
+        entry: uv run --no-sync ruff check .
+        language: system
+        files: *python_files
+        pass_filenames: false
 
       - id: ty-check
         name: ty check
         entry: uv run --no-sync ty check
         language: system
+        files: *python_files
         pass_filenames: false
+
+  # - repo: https://github.com/abravalheri/validate-pyproject
+  #   rev: 82d21874c3242e4dc27bb47641c996902ef64eef  # frozen: v0.27
+  #   hooks:
+  #     - id: validate-pyproject
+
+  # - repo: https://github.com/hukkin/mdformat
+  #   rev: 82912cdaea4fb830f751504486a7879c70526547  # frozen: 1.0.0
+  #   hooks:
+  #     - id: mdformat
+  #       args: [--number]
+  #       additional_dependencies:
+  #         - mdformat-myst==0.3.0
+
+  # - repo: https://github.com/igorshubovych/markdownlint-cli
+  #   rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47  # frozen: v0.50.1
+  #   hooks:
+  #     - id: markdownlint
+
+  # - repo: https://github.com/shellcheck-py/shellcheck-py
+  #   rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
+  #   hooks:
+  #     - id: shellcheck
+  #       args: [-x, -P, SCRIPTDIR]
+
+  # - repo: https://github.com/kjanat/actionlint
+  #   rev: 220b76cfa568e00ed8b3c476898f849a722b88e2  # frozen: v1.17.1
+  #   hooks:
+  #     - id: actionlint
+
+  # - repo: https://github.com/zizmorcore/zizmor-pre-commit
+  #   rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
+  #   hooks:
+  #     - id: zizmor
+
+  # - repo: https://github.com/sphinx-contrib/sphinx-lint
+  #   rev: 753f5c6d22c5a06d55494a3b1388f9af88258502  # frozen: v1.1.0
+  #   hooks:
+  #     - id: sphinx-lint
+  #       args: [--enable=default-role]
+  #       files: ^docs/.*\.rst$
