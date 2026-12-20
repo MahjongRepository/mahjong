@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 """Prepare release files and check their versions; remote operations live in workflows."""
 
 import argparse
