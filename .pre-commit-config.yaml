@@ -1,12 +1,12 @@
 repos:
-  # - repo: builtin
-  #   hooks:
+  - repo: builtin
+    hooks:
   #     - id: trailing-whitespace
   #       args: [--markdown-linebreak-ext=md]
   #     - id: end-of-file-fixer
   #     - id: mixed-line-ending
   #       args: [--fix=lf]
-  #     - id: check-merge-conflict
+      - id: check-merge-conflict
   #     - id: check-toml
   #     - id: check-yaml
   #     - id: check-case-conflict
