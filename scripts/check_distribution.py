@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 """Smoke checks run against an installed wheel or sdist, without the source tree."""
 
 import importlib
