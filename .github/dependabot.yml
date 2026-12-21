@@ -6,6 +6,9 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 7
+    groups:
+      github-actions:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "uv"
     directory: "/"
@@ -13,6 +16,13 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 7
+    groups:
+      uv:
+        update-types: ["minor", "patch"]
+      uv-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: "pre-commit"
     directory: "/"
