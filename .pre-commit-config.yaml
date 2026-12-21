@@ -1,3 +1,10 @@
+exclude: |
+  (?x)^(
+    CHANGELOG\.md|
+    \.github/wiki/Chinese\ \(简体中文\)\.md|
+    \.github/wiki/English\.md
+  )$
+
 repos:
   - repo: builtin
     hooks:
