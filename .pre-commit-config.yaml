@@ -63,10 +63,10 @@ repos:
   #     - id: shellcheck
   #       args: [-x, -P, SCRIPTDIR]
 
-  # - repo: https://github.com/kjanat/actionlint
-  #   rev: 220b76cfa568e00ed8b3c476898f849a722b88e2  # frozen: v1.17.1
-  #   hooks:
-  #     - id: actionlint
+  - repo: https://github.com/kjanat/actionlint
+    rev: 220b76cfa568e00ed8b3c476898f849a722b88e2  # frozen: v1.17.1
+    hooks:
+      - id: actionlint
 
   # - repo: https://github.com/zizmorcore/zizmor-pre-commit
   #   rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
