@@ -7,7 +7,7 @@ repos:
   #     - id: mixed-line-ending
   #       args: [--fix=lf]
       - id: check-merge-conflict
-  #     - id: check-toml
+      - id: check-toml
   #     - id: check-yaml
   #     - id: check-case-conflict
 
