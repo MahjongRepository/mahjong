@@ -41,10 +41,10 @@ repos:
         files: *python_files
         pass_filenames: false
 
-  # - repo: https://github.com/abravalheri/validate-pyproject
-  #   rev: 82d21874c3242e4dc27bb47641c996902ef64eef  # frozen: v0.27
-  #   hooks:
-  #     - id: validate-pyproject
+  - repo: https://github.com/abravalheri/validate-pyproject
+    rev: 82d21874c3242e4dc27bb47641c996902ef64eef  # frozen: v0.27
+    hooks:
+      - id: validate-pyproject
 
   # - repo: https://github.com/hukkin/mdformat
   #   rev: 82912cdaea4fb830f751504486a7879c70526547  # frozen: 1.0.0
