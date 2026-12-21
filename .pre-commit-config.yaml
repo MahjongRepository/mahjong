@@ -72,6 +72,13 @@ repos:
     rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47  # frozen: v0.50.1
     hooks:
       - id: markdownlint
+        exclude: '^\.github/wiki/'
+
+      - id: markdownlint
+        name: markdownlint (GitHub Wiki)
+        files: '^\.github/wiki/'
+        # GitHub Wiki renders the page title as an H1.
+        args: [--disable, MD041, --]
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
