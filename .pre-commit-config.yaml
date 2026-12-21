@@ -11,8 +11,9 @@ repos:
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
       - id: end-of-file-fixer
-  #     - id: mixed-line-ending
-  #       args: [--fix=lf]
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        exclude: '^docs/make\.bat$'
       - id: check-merge-conflict
       - id: check-toml
       - id: check-yaml
