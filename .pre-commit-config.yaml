@@ -57,11 +57,11 @@ repos:
   #   hooks:
   #     - id: markdownlint
 
-  # - repo: https://github.com/shellcheck-py/shellcheck-py
-  #   rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
-  #   hooks:
-  #     - id: shellcheck
-  #       args: [-x, -P, SCRIPTDIR]
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
+    hooks:
+      - id: shellcheck
+        args: [-x, -P, SCRIPTDIR]
 
   - repo: https://github.com/kjanat/actionlint
     rev: 220b76cfa568e00ed8b3c476898f849a722b88e2  # frozen: v1.17.1
