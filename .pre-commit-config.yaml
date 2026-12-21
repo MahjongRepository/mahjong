@@ -81,9 +81,9 @@ repos:
     hooks:
       - id: zizmor
 
-  # - repo: https://github.com/sphinx-contrib/sphinx-lint
-  #   rev: 753f5c6d22c5a06d55494a3b1388f9af88258502  # frozen: v1.1.0
-  #   hooks:
-  #     - id: sphinx-lint
-  #       args: [--enable=default-role]
-  #       files: ^docs/.*\.rst$
+  - repo: https://github.com/sphinx-contrib/sphinx-lint
+    rev: 753f5c6d22c5a06d55494a3b1388f9af88258502  # frozen: v1.1.0
+    hooks:
+      - id: sphinx-lint
+        args: [--enable=default-role]
+        files: ^docs/.*\.rst$
