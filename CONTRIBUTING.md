@@ -32,30 +32,30 @@ The [Wiki](https://github.com/MahjongRepository/mahjong/wiki) describes supporte
 
 1. Fork the repository on GitHub and clone your fork. Replace `YOUR-USERNAME` with your GitHub username:
 
-    ```bash
-    git clone https://github.com/YOUR-USERNAME/mahjong.git
-    cd mahjong
-    ```
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/mahjong.git
+   cd mahjong
+   ```
 
 2. Create a branch for your change. Replace `your-change` with your branch name:
 
-    ```bash
-    git switch -c your-change
-    ```
+   ```bash
+   git switch -c your-change
+   ```
 
 3. Install development dependencies:
 
-    ```bash
-    uv sync --locked
-    ```
+   ```bash
+   uv sync --locked
+   ```
 
-    The default `dev` dependency group includes the tools for hooks, tests, and documentation.
+   The default `dev` dependency group includes the tools for hooks, tests, and documentation.
 
 4. Install the Git hooks:
 
-    ```bash
-    uv run prek install
-    ```
+   ```bash
+   uv run prek install
+   ```
 
 Run `uv sync --locked` again after switching branches or pulling dependency updates, especially
 if you previously installed only a subset of dependency groups.
