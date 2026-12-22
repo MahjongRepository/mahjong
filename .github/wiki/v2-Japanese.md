@@ -9,7 +9,7 @@ Python 3.10以上に対応しています。
 以下のオプション機能をサポートしています:
 
 | 機能 | キーワード引数 | デフォルト値 |
-|------|----------------|--------------|
+| ---- | -------------- | ------------ |
 | 喰い断を有効にするかどうか | `has_open_tanyao` | `False` |
 | 赤ドラを有効にするかどうか | `has_aka_dora` | `False` |
 | ダブル役満（四暗刻単騎など）を有効にするかどうか | `has_double_yakuman` | `True` |
@@ -59,7 +59,7 @@ for fu_item in result.fu_details:
 
 出力:
 
-```
+```text
 1 40
 1300
 [Tanyao]
@@ -83,7 +83,7 @@ for fu_item in result.fu_details:
 
 出力:
 
-```
+```text
 4 40
 4000 2000
 [Menzen Tsumo, Tanyao, San Ankou]
@@ -112,7 +112,7 @@ for fu_item in result.fu_details:
 
 出力:
 
-```
+```text
 1 30
 1000
 [Tanyao]
@@ -146,7 +146,7 @@ print(result.yaku)
 
 出力:
 
-```
+```text
 10 40
 [Menzen Tsumo, Riichi, Tanyao, San Ankou, Dora 2, Ura Dora 3]
 ```
@@ -186,7 +186,7 @@ print(result.yaku)
 
 出力:
 
-```
+```text
 8 20
 8100 4100
 12200
@@ -225,7 +225,7 @@ print("国士無双シャンテン数:", Shanten.calculate_shanten_for_kokushi_h
 
 出力:
 
-```
+```text
 一般形シャンテン数: 2
 テンパイ: 0
 和了形: -1
@@ -244,7 +244,7 @@ print("三人麻雀シャンテン数:", Shanten.calculate_shanten(tiles, is_thr
 
 出力:
 
-```
+```text
 四人麻雀シャンテン数: 1
 三人麻雀シャンテン数: 2
 ```
@@ -281,7 +281,7 @@ print("副露あり（槓子）:", Agari.is_agari(tiles, [open_set]))
 
 出力:
 
-```
+```text
 一般形: True
 未完成形: False
 七対子: True
@@ -335,7 +335,7 @@ for fu_item in result.fu_details:
 
 出力:
 
-```
+```text
 103 160
 12980742146337069071326240823050300
 [Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (seat wind east), Yakuhai (round wind east), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 16, Ura Dora 16]

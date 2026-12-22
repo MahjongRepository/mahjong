@@ -10,7 +10,7 @@ This package can be used to calculate riichi mahjong hand details (han, fu, yaku
 It supports optional features like:
 
 | Feature | Keyword parameter | Default value |
-|---------|-------------------|---------------|
+| ------- | ----------------- | ------------- |
 | Disable or enable open tanyao yaku | `has_open_tanyao` | `False` |
 | Disable or enable aka dora in the hand | `has_aka_dora` | `False` |
 | Disable or enable double yakuman (like suuanko tanki) | `has_double_yakuman` | `True` |
@@ -60,7 +60,7 @@ for fu_item in result.fu_details:
 
 Output:
 
-```
+```text
 1 40
 1300
 [Tanyao]
@@ -84,7 +84,7 @@ for fu_item in result.fu_details:
 
 Output:
 
-```
+```text
 4 40
 4000 2000
 [Menzen Tsumo, Tanyao, San Ankou]
@@ -113,7 +113,7 @@ for fu_item in result.fu_details:
 
 Output:
 
-```
+```text
 1 30
 1000
 [Tanyao]
@@ -147,7 +147,7 @@ print(result.yaku)
 
 Output:
 
-```
+```text
 10 40
 [Menzen Tsumo, Riichi, Tanyao, San Ankou, Dora 2, Ura Dora 3]
 ```
@@ -187,7 +187,7 @@ print(result.yaku)
 
 Output:
 
-```
+```text
 8 20
 8100 4100
 12200
@@ -226,7 +226,7 @@ print("Kokushi shanten:", Shanten.calculate_shanten_for_kokushi_hand(tiles))
 
 Output:
 
-```
+```text
 Regular hand shanten: 2
 Tenpai hand: 0
 Complete hand: -1
@@ -245,7 +245,7 @@ print("Three-player shanten:", Shanten.calculate_shanten(tiles, is_three_player=
 
 Output:
 
-```
+```text
 Four-player shanten: 1
 Three-player shanten: 2
 ```
@@ -282,7 +282,7 @@ print("Open hand with kan:", Agari.is_agari(tiles, [open_set]))
 
 Output:
 
-```
+```text
 Regular hand: True
 Incomplete hand: False
 Seven pairs: True
@@ -336,7 +336,7 @@ for fu_item in result.fu_details:
 
 Output:
 
-```
+```text
 103 160
 12980742146337069071326240823050300
 [Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (seat wind east), Yakuhai (round wind east), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 16, Ura Dora 16]

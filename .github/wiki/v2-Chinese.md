@@ -9,7 +9,7 @@
 包含以下可选功能：
 
 | 功能 | 关键字参数 | 默认值 |
-|------|-----------|--------|
+| ---- | --------- | ------ |
 | 有无食断（非门前清断幺九是否成立） | `has_open_tanyao` | `False` |
 | 有无红宝牌 | `has_aka_dora` | `False` |
 | 有无双倍役满役种（如四暗刻单骑） | `has_double_yakuman` | `True` |
@@ -59,7 +59,7 @@ for fu_item in result.fu_details:
 
 输出：
 
-```
+```text
 1 40
 1300
 [Tanyao]
@@ -83,7 +83,7 @@ for fu_item in result.fu_details:
 
 输出：
 
-```
+```text
 4 40
 4000 2000
 [Menzen Tsumo, Tanyao, San Ankou]
@@ -112,7 +112,7 @@ for fu_item in result.fu_details:
 
 输出：
 
-```
+```text
 1 30
 1000
 [Tanyao]
@@ -146,7 +146,7 @@ print(result.yaku)
 
 输出：
 
-```
+```text
 10 40
 [Menzen Tsumo, Riichi, Tanyao, San Ankou, Dora 2, Ura Dora 3]
 ```
@@ -186,7 +186,7 @@ print(result.yaku)
 
 输出：
 
-```
+```text
 8 20
 8100 4100
 12200
@@ -225,7 +225,7 @@ print("国士无双向听数:", Shanten.calculate_shanten_for_kokushi_hand(tiles
 
 输出：
 
-```
+```text
 一般形向听数: 2
 听牌: 0
 和牌形: -1
@@ -244,7 +244,7 @@ print("三人麻将向听数:", Shanten.calculate_shanten(tiles, is_three_player
 
 输出：
 
-```
+```text
 四人麻将向听数: 1
 三人麻将向听数: 2
 ```
@@ -281,7 +281,7 @@ print("包含副露（杠子）:", Agari.is_agari(tiles, [open_set]))
 
 输出：
 
-```
+```text
 一般形: True
 未完成形: False
 七对子: True
@@ -335,7 +335,7 @@ for fu_item in result.fu_details:
 
 输出：
 
-```
+```text
 103 160
 12980742146337069071326240823050300
 [Menzen Tsumo, Riichi, Ippatsu, Haitei Raoyue, Yakuhai (seat wind east), Yakuhai (round wind east), Daisangen, Suu Kantsu, Tsuu Iisou, Suu Ankou Tanki, Dora 16, Ura Dora 16]
