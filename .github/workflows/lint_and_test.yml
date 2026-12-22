@@ -30,7 +30,6 @@ on:
         required: true
         type: string
 
-# Use a distinct prefix because both reusable checks share the release caller's context.
 concurrency:
   group: lint_and_test-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
