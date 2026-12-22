@@ -34,6 +34,11 @@ on:
         description: 'Immutable ID of the built distributions in this run'
         value: ${{ jobs.build.outputs.artifact-id }}
 
+# Use a distinct prefix because both reusable checks share the release caller's context.
+concurrency:
+  group: check_package-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
