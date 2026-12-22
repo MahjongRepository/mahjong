@@ -25,7 +25,7 @@ The [Wiki](https://github.com/MahjongRepository/mahjong/wiki) describes supporte
 ### Prerequisites
 
 - Git
-- Python 3.10 or newer
+- Python 3.10 or newer for development and testing, or 3.13 or newer to build the documentation
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ### Set up a development environment
@@ -49,7 +49,8 @@ The [Wiki](https://github.com/MahjongRepository/mahjong/wiki) describes supporte
    uv sync --locked
    ```
 
-   The default `dev` dependency group includes the tools for hooks, tests, and documentation.
+   The default `dev` group includes Git hooks, linting, type checking, and tests.
+   The Dev Container uses Python 3.14 and also installs the separate `docs` group.
 
 4. Install the Git hooks:
 
@@ -123,18 +124,20 @@ Run the full suite after the focused checks; `--no-cov` is only for running a su
 - Wiki sources live in [.github/wiki/](.github/wiki/); edit these files so changes can be reviewed
   and published by the existing workflow.
 
-Build the API documentation from `docs/`:
+Use Python 3.13 or newer to build the API documentation. The commands below install the
+`docs` group for the build. If your environment uses an older Python version, add
+`--python 3.14` after `uv run` to switch interpreters.
 
 ```bash
 cd docs
-uv run make html
+uv run --group docs make html
 ```
 
 On Windows without Make, use:
 
 ```powershell
 cd docs
-uv run .\make.bat html
+uv run --group docs .\make.bat html
 ```
 
 Open `build/html/index.html` to review the result and inspect the build output for warnings.
