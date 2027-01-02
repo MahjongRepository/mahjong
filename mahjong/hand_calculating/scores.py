@@ -37,8 +37,11 @@ class ScoresResult(TypedDict):
     :param kyoutaku_bonus: points from accumulated riichi deposits
         (1000 per deposit)
     :param total: total points the winner earns
-    :param yaku_level: scoring tier label (e.g. ``"mangan"``,
-        ``"yakuman"``, ``""`` for below mangan)
+    :param yaku_level: scoring tier label: ``""`` below mangan, ``"mangan"``,
+        ``"kiriage mangan"``, ``"haneman"``, ``"baiman"``, ``"sanbaiman"``,
+        ``"yakuman"``, ``"2x yakuman"`` to ``"6x yakuman"``, ``"kazoe yakuman"``
+        and ``"kazoe sanbaiman"`` for counted hands capped by ``kazoe_limit``,
+        or ``"nagashi mangan"``
     """
 
     main: int
@@ -70,6 +73,12 @@ class ScoresCalculator:
 
         A nagashi mangan is always paid as a tsumo, without honba or kyoutaku
         bonuses: it is settled as a draw, so both stay on the table.
+
+        A counted hand (no yakuman yaku) with 13 or more han is capped by
+        ``config.options.kazoe_limit``: ``KAZOE_LIMITED`` pays it as a single
+        yakuman and labels it ``"kazoe yakuman"``, and ``KAZOE_SANBAIMAN`` pays
+        it as a sanbaiman and labels it ``"kazoe sanbaiman"``. A hand with a
+        yakuman yaku bypasses the kazoe limit and is labeled ``"yakuman"``.
 
         A non-dealer ron at 3 han 30 fu:
 
@@ -103,6 +112,16 @@ class ScoresCalculator:
         >>> result["main"]
         8000
 
+        A counted 13-han hand capped at yakuman:
+
+        >>> from mahjong.hand_calculating.hand_config import OptionalRules
+        >>> config = HandConfig(options=OptionalRules(kazoe_limit=HandConfig.KAZOE_LIMITED))
+        >>> result = ScoresCalculator.calculate_scores(han=13, fu=30, config=config)
+        >>> result["yaku_level"]
+        'kazoe yakuman'
+        >>> result["main"]
+        32000
+
         :param han: number of han (doubles)
         :param fu: fu (minipoints), rounded to nearest 10
         :param config: hand configuration with win method, dealer status, and bonuses
@@ -111,19 +130,19 @@ class ScoresCalculator:
         """
         yaku_level = ""
 
-        # kazoe hand
-        if han >= 13 and not is_yakuman:
-            # kazoe hands capped at single yakuman
-            if config.options.kazoe_limit == HandConfig.KAZOE_LIMITED:
-                han = 13
-                yaku_level = "kazoe yakuman"
-            # kazoe hands capped at sanbaiman
-            elif config.options.kazoe_limit == HandConfig.KAZOE_SANBAIMAN:
-                han = 12
-                yaku_level = "kazoe sanbaiman"
-
         if han >= 5:
-            if han >= 78:
+            # a counted hand (no yakuman yaku) with 13+ han is capped by the kazoe_limit rule
+            is_counted_hand = han >= 13 and not is_yakuman
+
+            if is_counted_hand and config.options.kazoe_limit == HandConfig.KAZOE_LIMITED:
+                # kazoe hands capped at single yakuman
+                yaku_level = "kazoe yakuman"
+                rounded = 8000
+            elif is_counted_hand and config.options.kazoe_limit == HandConfig.KAZOE_SANBAIMAN:
+                # kazoe hands capped at sanbaiman
+                yaku_level = "kazoe sanbaiman"
+                rounded = 6000
+            elif han >= 78:
                 yaku_level = "6x yakuman"
                 if config.options.limit_to_sextuple_yakuman:
                     rounded = 48000

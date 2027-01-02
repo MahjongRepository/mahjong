@@ -235,3 +235,39 @@ def test_kiriage_mangan(player_wind: int | None, han: int, fu: int, expected_mai
     config = HandConfig(player_wind=player_wind, options=OptionalRules(kiriage=True))
     result = ScoresCalculator.calculate_scores(han=han, fu=fu, config=config)
     assert result["main"] == expected_main
+
+
+@pytest.mark.parametrize(
+    ("han", "is_yakuman", "kazoe_limit", "expected_main", "expected_yaku_level"),
+    [
+        # 12 han is a plain sanbaiman, not a counted hand
+        (12, False, HandConfig.KAZOE_LIMITED, 24000, "sanbaiman"),
+        (12, False, HandConfig.KAZOE_SANBAIMAN, 24000, "sanbaiman"),
+        (12, False, HandConfig.KAZOE_NO_LIMIT, 24000, "sanbaiman"),
+        # a counted hand (no yakuman yaku) of 13+ han is capped by kazoe_limit
+        (13, False, HandConfig.KAZOE_LIMITED, 32000, "kazoe yakuman"),
+        (13, False, HandConfig.KAZOE_SANBAIMAN, 24000, "kazoe sanbaiman"),
+        (13, False, HandConfig.KAZOE_NO_LIMIT, 32000, "yakuman"),
+        (26, False, HandConfig.KAZOE_LIMITED, 32000, "kazoe yakuman"),
+        (26, False, HandConfig.KAZOE_SANBAIMAN, 24000, "kazoe sanbaiman"),
+        (26, False, HandConfig.KAZOE_NO_LIMIT, 64000, "2x yakuman"),
+        # a hand with a yakuman yaku is not affected by kazoe_limit
+        (13, True, HandConfig.KAZOE_LIMITED, 32000, "yakuman"),
+        (13, True, HandConfig.KAZOE_SANBAIMAN, 32000, "yakuman"),
+        (13, True, HandConfig.KAZOE_NO_LIMIT, 32000, "yakuman"),
+        (26, True, HandConfig.KAZOE_LIMITED, 64000, "2x yakuman"),
+        (26, True, HandConfig.KAZOE_SANBAIMAN, 64000, "2x yakuman"),
+        (26, True, HandConfig.KAZOE_NO_LIMIT, 64000, "2x yakuman"),
+    ],
+)
+def test_calculate_scores_yaku_level(
+    han: int,
+    is_yakuman: bool,
+    kazoe_limit: int,
+    expected_main: int,
+    expected_yaku_level: str,
+) -> None:
+    config = HandConfig(options=OptionalRules(kazoe_limit=kazoe_limit))
+    result = ScoresCalculator.calculate_scores(han=han, fu=30, config=config, is_yakuman=is_yakuman)
+    assert result["main"] == expected_main
+    assert result["yaku_level"] == expected_yaku_level
