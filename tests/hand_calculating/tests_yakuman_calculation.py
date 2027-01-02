@@ -842,6 +842,7 @@ def test_suuankou_wins_over_kazoe_yakuman_with_same_cost(
     assert result.han == 13
     assert [yaku.name for yaku in result.yaku] == ["Suu Ankou"]
     assert result.cost["total"] == (24000 if is_three_player else 32000)
+    assert result.cost["yaku_level"] == "yakuman"
 
 
 def test_suuankou_wins_over_kazoe_capped_at_sanbaiman() -> None:
@@ -858,3 +859,38 @@ def test_suuankou_wins_over_kazoe_capped_at_sanbaiman() -> None:
     assert result.han == 13
     assert [yaku.name for yaku in result.yaku] == ["Suu Ankou"]
     assert result.cost["total"] == 32000
+    assert result.cost["yaku_level"] == "yakuman"
+
+
+@pytest.mark.parametrize(
+    "kazoe_limit",
+    [
+        pytest.param(HandConfig.KAZOE_LIMITED, id="limited"),
+        pytest.param(HandConfig.KAZOE_SANBAIMAN, id="sanbaiman"),
+        pytest.param(HandConfig.KAZOE_NO_LIMIT, id="no_limit"),
+    ],
+)
+def test_kazoe_limit_does_not_apply_to_yakuman_yaku(kazoe_limit: int) -> None:
+    hand = HandCalculator()
+
+    # daisangen: a 13 han yakuman yaku
+    tiles = TilesConverter.string_to_136_array(sou="123", man="22", honors="555666777")
+    win_tile = _string_to_136_tile(honors="7")
+
+    config = HandConfig(options=OptionalRules(kazoe_limit=kazoe_limit))
+    result = hand.estimate_hand_value(tiles, win_tile, config=config)
+    assert result.error is None
+    assert result.han == 13
+    assert result.cost["main"] == 32000
+    assert result.cost["yaku_level"] == "yakuman"
+
+    # daisuushi: a double yakuman yaku (26 han)
+    tiles = TilesConverter.string_to_136_array(sou="22", honors="111222333444")
+    win_tile = _string_to_136_tile(honors="4")
+
+    config = HandConfig(options=OptionalRules(kazoe_limit=kazoe_limit))
+    result = hand.estimate_hand_value(tiles, win_tile, config=config)
+    assert result.error is None
+    assert result.han == 26
+    assert result.cost["main"] == 64000
+    assert result.cost["yaku_level"] == "2x yakuman"

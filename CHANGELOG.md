@@ -4,7 +4,8 @@ Releases History
 ## Unreleased
 
 <!-- unreleased:start -->
-
+## Bug fixes
+- **Counted yakuman label.** `cost["yaku_level"]` is now `"kazoe yakuman"` with `KAZOE_LIMITED` and `"kazoe sanbaiman"` with `KAZOE_SANBAIMAN` for counted hands capped by `kazoe_limit`. Before, the payment calculation overwrote the kazoe label with `"yakuman"` or `"sanbaiman"`. Payments are unchanged, and `KAZOE_NO_LIMIT` hands and hands with a yakuman yaku keep their current labels.
 <!-- unreleased:end -->
 
 <!-- release:2.3.0:start -->

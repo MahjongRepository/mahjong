@@ -1290,14 +1290,14 @@ def test_is_agari_and_closed_kan() -> None:
 
 
 @pytest.mark.parametrize(
-    ("kazoe_limit", "expected_cost"),
+    ("kazoe_limit", "expected_cost", "expected_yaku_level"),
     [
-        pytest.param(HandConfig.KAZOE_LIMITED, 32000, id="limited"),
-        pytest.param(HandConfig.KAZOE_SANBAIMAN, 24000, id="sanbaiman"),
-        pytest.param(HandConfig.KAZOE_NO_LIMIT, 64000, id="no_limit"),
+        pytest.param(HandConfig.KAZOE_LIMITED, 32000, "kazoe yakuman", id="limited"),
+        pytest.param(HandConfig.KAZOE_SANBAIMAN, 24000, "kazoe sanbaiman", id="sanbaiman"),
+        pytest.param(HandConfig.KAZOE_NO_LIMIT, 64000, "2x yakuman", id="no_limit"),
     ],
 )
-def test_kazoe_settings(kazoe_limit: int, expected_cost: int) -> None:
+def test_kazoe_settings(kazoe_limit: int, expected_cost: int, expected_yaku_level: str) -> None:
     hand = HandCalculator()
 
     tiles = TilesConverter.string_to_136_array(man="222244466677788")
@@ -1317,6 +1317,39 @@ def test_kazoe_settings(kazoe_limit: int, expected_cost: int) -> None:
     result = hand.estimate_hand_value(tiles, win_tile, melds, dora_indicators, config)
     assert result.han == 28
     assert result.cost["main"] == expected_cost
+    assert result.cost["yaku_level"] == expected_yaku_level
+
+
+@pytest.mark.parametrize(
+    ("kazoe_limit", "expected_main", "expected_yaku_level"),
+    [
+        pytest.param(HandConfig.KAZOE_LIMITED, 32000, "kazoe yakuman", id="limited"),
+        pytest.param(HandConfig.KAZOE_SANBAIMAN, 24000, "kazoe sanbaiman", id="sanbaiman"),
+        pytest.param(HandConfig.KAZOE_NO_LIMIT, 32000, "yakuman", id="no_limit"),
+    ],
+)
+def test_counted_hand_yaku_level(kazoe_limit: int, expected_main: int, expected_yaku_level: str) -> None:
+    # 13 counted han from an open haku pon and 12 dora, without any yakuman yaku (#365)
+    hand = HandCalculator()
+
+    haku = TilesConverter.string_to_136_array(honors="555")
+    concealed = TilesConverter.string_to_136_array(man="234678", pin="456", sou="22")
+    melds = [_make_meld(Meld.PON, honors="555")]
+    dora_indicators = TilesConverter.string_to_136_array(honors="7777")
+
+    config = HandConfig(options=OptionalRules(kazoe_limit=kazoe_limit))
+    result = hand.estimate_hand_value(
+        concealed + haku,
+        concealed[-1],
+        melds=melds,
+        dora_indicators=dora_indicators,
+        config=config,
+    )
+    assert result.error is None
+    assert result.han == 13
+    assert not any(yaku.is_yakuman for yaku in result.yaku)
+    assert result.cost["main"] == expected_main
+    assert result.cost["yaku_level"] == expected_yaku_level
 
 
 def test_open_hand_without_additional_fu_scores_correctly() -> None:
