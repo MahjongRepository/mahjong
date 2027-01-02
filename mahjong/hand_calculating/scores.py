@@ -110,6 +110,7 @@ class ScoresCalculator:
         :return: :class:`ScoresResult` with the full score breakdown
         """
         yaku_level = ""
+        is_kazoe = False
 
         # kazoe hand
         if han >= 13 and not is_yakuman:
@@ -117,10 +118,12 @@ class ScoresCalculator:
             if config.options.kazoe_limit == HandConfig.KAZOE_LIMITED:
                 han = 13
                 yaku_level = "kazoe yakuman"
+                is_kazoe = True
             # kazoe hands capped at sanbaiman
             elif config.options.kazoe_limit == HandConfig.KAZOE_SANBAIMAN:
                 han = 12
                 yaku_level = "kazoe sanbaiman"
+                is_kazoe = True
 
         if han >= 5:
             if han >= 78:
@@ -145,11 +148,13 @@ class ScoresCalculator:
                 rounded = 16000
             # yakuman
             elif han >= 13:
-                yaku_level = "yakuman"
+                if not is_kazoe:
+                    yaku_level = "yakuman"
                 rounded = 8000
             # sanbaiman
             elif han >= 11:
-                yaku_level = "sanbaiman"
+                if not is_kazoe:
+                    yaku_level = "sanbaiman"
                 rounded = 6000
             # baiman
             elif han >= 8:
